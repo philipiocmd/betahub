@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10111b">
+<title>BetaHub — Beta testing, organised</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c0e17;--panel:#141725;--panel2:#1a1e30;--panel3:#20263a;--text:#f4f5fb;--muted:#9ba3bb;--line:#2a3045;--accent:#8b6cff;--accent2:#6c8cff;--good:#35c991;--warn:#f0b45c;--bad:#ff6d83;--shadow:0 18px 50px #0004}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f5fb;--panel:#fff;--panel2:#f0f1f8;--panel3:#e7e9f3;--text:#20243a;--muted:#68708a;--line:#dfe2ed;--accent:#704ee8;--accent2:#4e70df;--good:#168b64;--warn:#a96a12;--bad:#d74460;--shadow:0 18px 50px #34406416}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 20px #785eff45}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1320px)/2));background:var(--panel);position:sticky;top:0;z-index:5}.top-actions{display:flex;align-items:center;gap:10px}.layout{max-width:1320px;margin:0 auto;padding:30px 22px 70px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:6px 0 28px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.6px;margin:5px 0}.hero p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 19px}.stat .num{font-size:27px;font-weight:800;letter-spacing:-1px}.stat .label{color:var(--muted);font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 14px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.project-card{padding:18px;position:relative;min-height:190px;display:flex;flex-direction:column;gap:11px;transition:.18s}.project-card:hover{transform:translateY(-2px);border-color:var(--accent)}.project-top{display:flex;align-items:center;justify-content:space-between}.project-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8b6cff30,#6c8cff30);display:grid;place-items:center;font-size:21px}.project-card h3{margin:0;font-size:16px}.project-card p{margin:0;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{display:flex;gap:13px;color:var(--muted);font-size:12px;margin-top:auto}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:white;box-shadow:0 6px 18px #775eff35}.btn.danger{color:var(--bad)}.btn.ghost{background:transparent}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.icon-btn{width:38px;height:38px;padding:0;font-size:17px}.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:var(--panel3);color:var(--muted);font-weight:700}.pill.good{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}.empty{padding:50px 20px;text-align:center;border:1px dashed var(--line);border-radius:17px;color:var(--muted)}.empty .emoji{font-size:34px;margin-bottom:8px}.empty h3{color:var(--text);margin:4px}.auth-wrap{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:25px}.auth-card{width:min(440px,100%);padding:30px}.auth-card h1{margin:18px 0 4px;font-size:27px;letter-spacing:-1px}.auth-card>p{color:var(--muted);margin:0 0 22px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.field textarea{min-height:105px;resize:vertical}.auth-card .btn{width:100%;margin-top:8px;padding:11px}.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:17px}.link{color:var(--accent);font-weight:700;cursor:pointer}.notice{padding:12px 14px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--muted);margin:14px 0}.notice.error{border-color:color-mix(in srgb,var(--bad) 40%,var(--line));color:var(--bad)}.notice.success{border-color:color-mix(in srgb,var(--good) 40%,var(--line));color:var(--good)}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:23px}.back{color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:14px;display:inline-flex;gap:6px}.back:hover{color:var(--text)}.detail-title{display:flex;align-items:center;gap:13px}.detail-title .project-icon{width:52px;height:52px}.detail-title h1{margin:0;font-size:27px;letter-spacing:-1px}.detail-title p{margin:3px 0;color:var(--muted);font-size:13px}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:22px 0}.tab{padding:11px 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:700;font-size:13px}.tab.active{color:var(--accent);border-color:var(--accent)}.panel{padding:19px;margin-bottom:15px;box-shadow:none}.panel h3{margin:0 0 13px;font-size:15px}.file-row,.report-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.file-row:last-child,.report-row:last-child{border-bottom:0}.file-icon{width:36px;height:36px;border-radius:10px;background:var(--panel3);display:grid;place-items:center}.file-info{min-width:0;flex:1}.file-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-info span{font-size:11px;color:var(--muted)}.report-row{align-items:flex-start}.report-main{flex:1;min-width:0}.report-main strong{font-size:14px}.report-main p{font-size:13px;color:var(--muted);margin:4px 0}.report-image{width:58px;height:58px;object-fit:cover;border-radius:9px;border:1px solid var(--line);cursor:pointer}.code-box{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px dashed var(--accent);border-radius:12px;padding:12px 14px}.code-box code{font-size:22px;font-weight:850;letter-spacing:3px;color:var(--accent);flex:1}.modal-backdrop{position:fixed;inset:0;background:#050610b8;backdrop-filter:blur(5px);z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 25px 80px #0007}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{font-size:19px;margin:0}.drop{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:13px}.drop input{max-width:100%;margin-top:8px}.preview{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:white}.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:35px}.toast{position:fixed;bottom:22px;right:22px;z-index:50;background:var(--text);color:var(--bg);padding:12px 17px;border-radius:11px;box-shadow:var(--shadow);font-size:13px;max-width:min(420px,calc(100vw - 44px))}.loading{opacity:.65;pointer-events:none}.join-row{display:flex;gap:9px}.join-row input{flex:1;min-width:0}.image-preview{max-width:100%;max-height:150px;display:block;border-radius:10px;margin-top:8px}
+@media(max-width:650px){.topbar{padding:0 15px}.layout{padding:23px 15px 50px}.hero,.detail-head{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:22px}.top-actions .user-email{display:none}.detail-title h1{font-size:23px}.tabs{overflow:auto}.tab{white-space:nowrap}.join-row{flex-direction:column}.code-box code{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">✦</div> BetaHub</div>
+  <div class="top-actions">
+    <span class="user-email muted small" id="userEmail"></span>
+    <button class="btn icon-btn" id="themeBtn" title="Toggle light/dark theme">☼</button>
+    <button class="btn hidden" id="signOutBtn">Sign out</button>
+  </div>
+</header>
+<main id="app">
+  <section class="auth-wrap"><div class="panel auth-card">
+    <div class="brand"><div class="brand-mark">✦</div> BetaHub</div>
+    <h1>Testing, without the chaos.</h1><p>Connect your Supabase project to get started.</p>
+    <div class="notice">Add your Supabase URL and anon key in the setup section at the top of this file. Your data stays in your private Supabase project, not in GitHub Pages.</div>
+  </div></section>
+</main>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+/* ============================================================
+   BETAHUB CONFIGURATION
+   Supabase dashboard -> Project Settings -> API
+   These are public browser credentials. Security comes from
+   the SQL row-level security policies, NOT from hiding this key.
+   ============================================================ */
+const SUPABASE_URL = "https://gtpjxbacgpqmttqbswjd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_VKhzQ9WIKcaBQURBDU4PWw_yXzXDtkq";
+const FILE_BUCKET = "project-files";
+const IMAGE_BUCKET = "bug-images";
+
+let db = null, currentUser = null, currentProject = null, projectFiles = [], activeTab = "overview";
+let theme = localStorage.getItem("betahub-theme") || "dark";
+document.documentElement.dataset.theme = theme;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtSize = n => n < 1024 ? n+" B" : n < 1048576 ? (n/1024).toFixed(1)+" KB" : (n/1048576).toFixed(1)+" MB";
+const toast = msg => { const el=$("#toast"); el.textContent=msg; el.classList.remove("hidden"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.add("hidden"),3500); };
+const modal = html => { $("#modalRoot").innerHTML=`<div class="modal-backdrop" id="modalBackdrop"><div class="modal">${html}</div></div>`; $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()}); };
+const closeModal = () => $("#modalRoot").innerHTML="";
+const friendlyError = e => e?.message || String(e);
+function configReady(){return !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_") && window.supabase;}
+function setBusy(el,busy){el?.classList.toggle("loading",busy);if(el)el.querySelectorAll("button").forEach(b=>b.disabled=busy);}
+function themeButton(){ $("#themeBtn").textContent=theme==="dark"?"☼":"☾"; }
+$("#themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("betahub-theme",theme);themeButton();};
+themeButton();
+
+function setupScreen(){
+ app.innerHTML=`<section class="auth-wrap"><div class="panel auth-card">
+ <div class="brand"><div class="brand-mark">✦</div> BetaHub</div>
+ <h1>One last setup step.</h1><p>Connect your free Supabase backend.</p>
+ <div class="notice">Open <b>index.html</b> in a text editor and replace <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> near the top of the script. Then run the SQL setup file in Supabase and create the two storage buckets described in it.</div>
+ <a class="btn primary" style="width:100%;text-decoration:none" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase ↗</a>
+ <p class="small muted" style="margin-top:18px">Once configured, refresh this page.</p>
+ </div></section>`;
+}
+function authScreen(mode="login",message=""){
+ const signup=mode==="signup";
+ app.innerHTML=`<section class="auth-wrap"><div class="panel auth-card">
+ <div class="brand"><div class="brand-mark">✦</div> BetaHub</div>
+ <h1>${signup?"Create your account.":"Welcome back."}</h1><p>${signup?"Set up an account to create projects or join a test.":"Sign in to continue to your testing workspace."}</p>
+ ${message?`<div class="notice">${esc(message)}</div>`:""}
+ <form id="authForm">
+ <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+ <div class="field"><label>Password</label><input id="authPassword" type="password" minlength="6" autocomplete="${signup?"new-password":"current-password"}" placeholder="At least 6 characters" required></div>
+ <button class="btn primary" type="submit">${signup?"Create account":"Sign in"} →</button>
+ </form>
+ <div class="switch">${signup?"Already have an account?":"New to BetaHub?"} <span class="link" id="authSwitch">${signup?"Sign in":"Create an account"}</span></div>
+ </div></section>`;
+ $("#authSwitch").onclick=()=>authScreen(signup?"login":"signup");
+ $("#authForm").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const email=$("#authEmail").value.trim(),password=$("#authPassword").value;const res=signup?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(res.error)throw res.error;if(signup&&!res.data.session){authScreen("login","Account created. Check your email to confirm it, then sign in.");return;}currentUser=res.data.user;await loadDashboard();}catch(err){toast(friendlyError(err));b.disabled=false;}};
+}
+async function init(){
+ if(!configReady()){setupScreen();return;}
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await db.auth.getSession();
+ currentUser=session?.user||null;
+ db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(!currentUser){$("#userEmail").textContent="";$("#signOutBtn").classList.add("hidden");authScreen();}});
+ if(currentUser)await loadDashboard();else authScreen();
+}
+$("#signOutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;authScreen();};
+function shell(content){app.innerHTML=`<div class="layout">${content}<div class="footer-note">BetaHub · Built for curious testers and ambitious creators</div></div>`;}
+function header(title,sub,button=""){return `<div class="hero"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>${title}</h1><p>${sub}</p></div>${button}</div>`;}
+async function loadDashboard(){
+ $("#userEmail").textContent=currentUser.email||"";$("#signOutBtn").classList.remove("hidden");
+ try{
+  const [ownedRes,joinedRes]=await Promise.all([
+   db.from("projects").select("*,project_members(count),project_files(count),bug_reports(count)").eq("owner_id",currentUser.id).order("created_at",{ascending:false}),
+   db.from("project_members").select("project_id,projects(id,name,description,version,join_code,created_at,owner_id)").eq("user_id",currentUser.id)
+  ]);
+  if(ownedRes.error)throw ownedRes.error;if(joinedRes.error)throw joinedRes.error;
+  const owned=ownedRes.data||[],joined=(joinedRes.data||[]).map(x=>x.projects).filter(Boolean);
+  localStorage.setItem("betahub-joined-cache",JSON.stringify(joined.map(p=>({id:p.id,name:p.name,description:p.description,version:p.version,join_code:p.join_code}))));
+  const totalReports=owned.reduce((n,p)=>n+(p.bug_reports?.[0]?.count||0),0);
+  shell(`${header("Your testing workspace.","Manage your projects, invite testers and squash bugs.",`<div class="toolbar"><button class="btn" id="joinBtn">＋ Join with code</button><button class="btn primary" id="createBtn">＋ Create project</button></div>`)}
+   <div class="stats"><div class="stat"><div class="num">${owned.length}</div><div class="label">Projects created</div></div><div class="stat"><div class="num">${joined.length}</div><div class="label">Projects joined</div></div><div class="stat"><div class="num">${totalReports}</div><div class="label">Bug reports received</div></div></div>
+   <div class="section-head"><h2>Projects you manage</h2><span class="muted small">${owned.length} total</span></div>
+   ${owned.length?`<div class="grid">${owned.map(p=>projectCard(p,true)).join("")}</div>`:empty("🧪","No projects yet","Create your first project and invite your testers.")}
+   <div class="section-head"><h2>Projects you've joined</h2><span class="muted small">${joined.length} total</span></div>
+   ${joined.length?`<div class="grid">${joined.map(p=>projectCard(p,false)).join("")}</div>`:empty("🔑","No joined projects","Got an invite code? Join a project to start testing.")}
+  `);
+  $("#createBtn").onclick=createProjectModal;$("#joinBtn").onclick=joinProjectModal;
+  document.querySelectorAll("[data-project]").forEach(el=>el.onclick=()=>openProject(el.dataset.project,el.dataset.owner==="true"));
+ }catch(e){shell(`${header("Couldn't load your workspace.","There was a problem fetching your projects.")}<div class="notice error">${esc(friendlyError(e))}</div><button class="btn" onclick="loadDashboard()">Try again</button>`);}
+}
+function empty(icon,title,desc){return `<div class="empty"><div class="emoji">${icon}</div><h3>${title}</h3><div class="small">${desc}</div></div>`;}
+function projectCard(p,owner){return `<div class="card project-card" data-project="${p.id}" data-owner="${owner}"><div class="project-top"><div class="project-icon">✦</div><span class="pill ${owner?"good":""}">${owner?"CREATOR":"TESTER"}</span></div><div><h3>${esc(p.name)}</h3><p>${esc(p.description||"No description added yet.")}</p></div><div class="meta"><span>◷ ${esc(p.version||"No version")}</span><span>↗ Open workspace</span></div></div>`;}
+function createProjectModal(){
+ modal(`<div class="modal-head"><h2>Create a project</h2><button class="btn icon-btn" onclick="closeModal()">×</button></div>
+ <form id="createForm"><div class="field"><label>Project name</label><input id="newName" maxlength="70" required placeholder="My awesome app"></div>
+ <div class="field"><label>Description</label><textarea id="newDesc" maxlength="500" placeholder="What should testers know?"></textarea></div>
+ <div class="field"><label>Version</label><input id="newVersion" maxlength="30" placeholder="1.0.0" value="1.0.0"></div>
+ <button class="btn primary" style="width:100%">Create project & generate code</button></form>`);
+ $("#createForm").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{
+  const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");
+  const {data,error}=await db.from("projects").insert({owner_id:currentUser.id,name:$("#newName").value.trim(),description:$("#newDesc").value.trim(),version:$("#newVersion").value.trim(),join_code:code}).select().single();
+  if(error)throw error;closeModal();toast("Project created! Your join code is ready.");await openProject(data.id,true);
+ }catch(err){toast(friendlyError(err));b.disabled=false;}};
+}
+function joinProjectModal(){
+ modal(`<div class="modal-head"><h2>Join a project</h2><button class="btn icon-btn" onclick="closeModal()">×</button></div><p class="muted small">Enter the invite code shared by the project creator.</p>
+ <form id="joinForm"><div class="field"><label>Join code</label><input id="joinCode" maxlength="12" placeholder="ABC123" autocomplete="off" required style="text-transform:uppercase;letter-spacing:3px;font-weight:800"></div><button class="btn primary" style="width:100%">Join project →</button></form>`);
+ $("#joinCode").oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ $("#joinForm").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const {data,error}=await db.rpc("join_project",{invite_code:$("#joinCode").value.trim()});if(error)throw error;closeModal();toast("You've joined the project!");await loadDashboard();await openProject(data,true);}catch(err){toast(friendlyError(err));b.disabled=false;}};
+}
+async function openProject(id,isOwner){
+ try{
+  const {data:p,error}=await db.from("projects").select("*").eq("id",id).single();if(error)throw error;
+  currentProject={...p,isOwner};activeTab="overview";
+  const [{data:files,error:fe},{data:reports,error:re},{count:members,error:me}]=await Promise.all([
+   db.from("project_files").select("*").eq("project_id",id).order("created_at",{ascending:false}),
+   db.from("bug_reports").select("*").eq("project_id",id).order("created_at",{ascending:false}),
+   db.from("project_members").select("*",{count:"exact",head:true}).eq("project_id",id)
+  ]);
+  if(fe)throw fe;if(re)throw re;if(me)throw me;projectFiles=files||[];
+  renderProject(reports||[],members||0);
+ }catch(e){toast(friendlyError(e));loadDashboard();}
+}
+function renderProject(reports,members){
+ const p=currentProject;
+ shell(`<div class="back" id="backBtn">← Back to workspace</div>
+ <div class="detail-head"><div class="detail-title"><div class="project-icon">✦</div><div><h1>${esc(p.name)}</h1><p>${esc(p.description||"No project description.")}</p></div></div>
+ <div class="toolbar">${p.isOwner?`<button class="btn" id="editProjectBtn">Edit project</button><button class="btn danger" id="deleteProjectBtn">Delete</button>`:`<button class="btn danger" id="leaveBtn">Leave project</button>`}</div></div>
+ <div class="stats"><div class="stat"><div class="num">${projectFiles.length}</div><div class="label">Files</div></div><div class="stat"><div class="num">${members}</div><div class="label">Testers joined</div></div><div class="stat"><div class="num">${reports.length}</div><div class="label">Bug reports</div></div></div>
+ <div class="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="files">Files (${projectFiles.length})</button><button class="tab" data-tab="bugs">Bug reports (${reports.length})</button>${p.isOwner?`<button class="tab" data-tab="invite">Invite testers</button>`:""}</div>
+ <div id="tabContent"></div>`);
+ $("#backBtn").onclick=loadDashboard;
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderTab(reports,members);});
+ if(p.isOwner){$("#editProjectBtn").onclick=()=>editProjectModal();$("#deleteProjectBtn").onclick=deleteProject;}
+ else $("#leaveBtn").onclick=leaveProject;
+ renderTab(reports,members);
+}
+function renderTab(reports,members){
+ const p=currentProject,root=$("#tabContent");
+ if(activeTab==="overview"){
+  root.innerHTML=`<div class="panel"><h3>About this project</h3><p class="muted" style="margin:0 0 15px">${esc(p.description||"The creator hasn't added a description.")}</p><div class="meta"><span>Version <b style="color:var(--text)">${esc(p.version||"—")}</b></span><span>Created ${new Date(p.created_at).toLocaleDateString()}</span></div></div>
+  <div class="panel"><h3>Getting started</h3><p class="muted small">Check the latest files, try the project and let the creator know if something doesn't work. Use the Bug reports tab to send feedback.</p><button class="btn primary" id="goFiles">Browse project files →</button></div>
+  ${p.isOwner?`<div class="panel"><h3>Tester invite code</h3><div class="code-box"><code>${esc(p.join_code)}</code><button class="btn" id="copyCode">Copy code</button></div><p class="small muted">Anyone with this code can join. Share it privately with your testers.</p></div>`:""}`;
+  $("#goFiles").onclick=()=>switchTab("files");if($("#copyCode"))$("#copyCode").onclick=()=>{navigator.clipboard.writeText(p.join_code);toast("Join code copied.");};
+ }else if(activeTab==="files"){
+  root.innerHTML=`<div class="section-head"><h2>Project files</h2>${p.isOwner?`<button class="btn primary" id="uploadBtn">＋ Upload files</button>`:""}</div>
+  <div class="panel">${projectFiles.length?projectFiles.map(f=>`<div class="file-row"><div class="file-icon">${fileEmoji(f.file_name)}</div><div class="file-info"><strong>${esc(f.file_name)}</strong><span>${fmtSize(f.size||0)} · ${new Date(f.created_at).toLocaleDateString()}</span></div>${f.file_name.toLowerCase().endsWith(".html")?`<button class="btn" data-preview="${f.id}">▶ Run</button>`:""}<button class="btn" data-download="${f.id}">↓</button>${p.isOwner?`<button class="btn danger" data-deletefile="${f.id}">×</button>`:""}</div>`).join(""):empty("📁","No files uploaded","The project creator hasn't uploaded any files yet.")}</div>
+  <div class="notice">HTML previews run in a sandboxed frame. Treat files from other people as untrusted and don't enter passwords or sensitive information into test builds.</div>`;
+  if($("#uploadBtn"))$("#uploadBtn").onclick=uploadModal;
+  document.querySelectorAll("[data-download]").forEach(b=>b.onclick=()=>downloadFile(b.dataset.download));
+  document.querySelectorAll("[data-preview]").forEach(b=>b.onclick=()=>previewFile(b.dataset.preview));
+  document.querySelectorAll("[data-deletefile]").forEach(b=>b.onclick=()=>deleteFile(b.dataset.deletefile));
+ }else if(activeTab==="bugs"){
+  root.innerHTML=`<div class="section-head"><h2>Bug reports</h2>${!p.isOwner?`<button class="btn primary" id="newBugBtn">＋ Report a bug</button>`:""}</div>
+  <div class="panel">${reports.length?reports.map(r=>`<div class="report-row"><div class="report-main"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>${esc(r.title)}</strong><span class="pill ${r.status==="fixed"?"good":r.status==="investigating"?"warn":""}">${esc(r.status)}</span></div><p>${esc(r.description)}</p><span class="small muted">By ${esc(r.reporter_name)} · ${new Date(r.created_at).toLocaleString()}</span>${p.isOwner?`<div style="margin-top:9px"><select data-status="${r.id}" class="btn" style="padding:6px 9px"><option value="open" ${r.status==="open"?"selected":""}>Open</option><option value="investigating" ${r.status==="investigating"?"selected":""}>Investigating</option><option value="fixed" ${r.status==="fixed"?"selected":""}>Fixed</option></select></div>`:""}</div>${r.image_path?`<img class="report-image" data-image="${esc(r.image_path)}" alt="Bug screenshot">`:""}</div>`).join(""):empty("🐛","No bugs reported","Looks quiet so far. That's either great news or very suspicious.")}</div>`;
+  if($("#newBugBtn"))$("#newBugBtn").onclick=bugModal;
+  document.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>updateBugStatus(s.dataset.status,s.value));
+  document.querySelectorAll("[data-image]").forEach(async img=>{const {data}=await db.storage.from(IMAGE_BUCKET).createSignedUrl(img.dataset.image,3600);if(data?.signedUrl)img.src=data.signedUrl;img.onclick=()=>window.open(img.src,"_blank","noopener");});
+ }else if(activeTab==="invite"){
+  root.innerHTML=`<div class="panel"><h3>Invite your testers</h3><p class="muted small">Share this code with people you want to test your project. They need a BetaHub account to join.</p><div class="code-box"><code>${esc(p.join_code)}</code><button class="btn" id="copyCode">Copy code</button></div><p class="small muted">Keep this code private. Anyone who has it can join this project.</p></div>`;
+  $("#copyCode").onclick=()=>{navigator.clipboard.writeText(p.join_code);toast("Join code copied.");};
+ }
+}
+function switchTab(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));db.from("bug_reports").select("*").eq("project_id",currentProject.id).order("created_at",{ascending:false}).then(({data})=>renderTab(data||[],0));}
+function fileEmoji(n){const e=n.split(".").pop().toLowerCase();return ({html:"🌐",htm:"🌐",js:"📜",css:"🎨",png:"🖼️",jpg:"🖼️",jpeg:"🖼️",gif:"🖼️",zip:"📦",pdf:"📕",txt:"📄",json:"⚙️"})[e]||"📄";}
+function editProjectModal(){
+ const p=currentProject;modal(`<div class="modal-head"><h2>Edit project</h2><button class="btn icon-btn" onclick="closeModal()">×</button></div><form id="editForm"><div class="field"><label>Project name</label><input id="editName" required maxlength="70" value="${esc(p.name)}"></div><div class="field"><label>Description</label><textarea id="editDesc" maxlength="500">${esc(p.description||"")}</textarea></div><div class="field"><label>Version</label><input id="editVersion" maxlength="30" value="${esc(p.version||"")}"></div><button class="btn primary" style="width:100%">Save changes</button></form>`);
+ $("#editForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.from("projects").update({name:$("#editName").value.trim(),description:$("#editDesc").value.trim(),version:$("#editVersion").value.trim()}).eq("id",p.id);if(error){toast(friendlyError(error));return;}closeModal();toast("Project updated.");openProject(p.id,true);};
+}
+async function deleteProject(){
+ if(!confirm("Delete this project and its database records? Uploaded storage files must also be removed. This cannot be undone."))return;
+ const {error}=await db.from("projects").delete().eq("id",currentProject.id);if(error){toast(friendlyError(error));return;}toast("Project deleted.");loadDashboard();
+}
+async function leaveProject(){
+ if(!confirm("Leave this project? You can rejoin with the invite code."))return;
+ const {error}=await db.from("project_members").delete().eq("project_id",currentProject.id).eq("user_id",currentUser.id);if(error){toast(friendlyError(error));return;}toast("You left the project.");loadDashboard();
+}
+function uploadModal(){
+ modal(`<div class="modal-head"><h2>Upload project files</h2><button class="btn icon-btn" onclick="closeModal()">×</button></div><p class="muted small">Select one or more files. Files are stored privately in Supabase Storage.</p><form id="uploadForm"><div class="drop">Drop files here or choose from your device<input id="fileInput" type="file" multiple required></div><div id="uploadList" class="small muted" style="margin:10px 0"></div><button class="btn primary" style="width:100%">Upload selected files</button></form>`);
+ $("#fileInput").onchange=e=>$("#uploadList").textContent=Array.from(e.target.files).map(f=>`${f.name} (${fmtSize(f.size)})`).join(" · ");
+ $("#uploadForm").onsubmit=async e=>{e.preventDefault();const files=Array.from($("#fileInput").files);if(!files.length)return;const b=e.submitter;b.disabled=true;let failed=[];for(const f of files){const safe=f.name.replace(/[^\w.\-() ]/g,"_");const path=`${currentProject.id}/${crypto.randomUUID()}-${safe}`;const {error}=await db.storage.from(FILE_BUCKET).upload(path,f,{contentType:f.type||"application/octet-stream",upsert:false});if(error){failed.push(`${f.name}: ${error.message}`);continue;}const {error:ie}=await db.from("project_files").insert({project_id:currentProject.id,storage_path:path,file_name:f.name,mime_type:f.type||"application/octet-stream",size:f.size});if(ie)failed.push(`${f.name}: ${ie.message}`);}
+ closeModal();if(failed.length)toast("Some uploads failed: "+failed.join(" | "));else toast("Files uploaded successfully.");openProject(currentProject.id,true);};
+}
+async function getFileUrl(f){const {data,error}=await db.storage.from(FILE_BUCKET).createSignedUrl(f.storage_path,3600);if(error)throw error;return data.signedUrl;}
+async function downloadFile(id){const f=projectFiles.find(x=>x.id===id);if(!f)return;try{const url=await getFileUrl(f);const a=document.createElement("a");a.href=url;a.download=f.file_name;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}catch(e){toast(friendlyError(e));}}
+async function previewFile(id){
+ const f=projectFiles.find(x=>x.id===id);if(!f)return;
+ try{const url=await getFileUrl(f);modal(`<div class="modal-head"><div><h2 style="margin:0">${esc(f.file_name)}</h2><span class="small muted">HTML preview · sandboxed</span></div><button class="btn icon-btn" onclick="closeModal()">×</button></div><iframe class="preview" src="${esc(url)}" sandbox="allow-scripts allow-forms allow-modals" referrerpolicy="no-referrer"></iframe><p class="small muted">The preview is isolated from this site. Relative assets may not load unless the HTML is self-contained.</p><button class="btn" onclick="downloadFile('${f.id}')">↓ Download original file</button>`);}catch(e){toast(friendlyError(e));}
+}
+async function deleteFile(id){
+ const f=projectFiles.find(x=>x.id===id);if(!f||!confirm(`Delete ${f.file_name}?`))return;
+ const {error:se}=await db.storage.from(FILE_BUCKET).remove([f.storage_path]);if(se){toast(friendlyError(se));return;}
+ const {error}=await db.from("project_files").delete().eq("id",id);if(error){toast(friendlyError(error));return;}toast("File deleted.");openProject(currentProject.id,true);
+}
+function bugModal(){
+ modal(`<div class="modal-head"><h2>Report a bug</h2><button class="btn icon-btn" onclick="closeModal()">×</button></div><form id="bugForm"><div class="field"><label>Your name</label><input id="bugName" maxlength="70" required placeholder="Your name or tester nickname"></div><div class="field"><label>Bug title</label><input id="bugTitle" maxlength="100" required placeholder="A short summary"></div><div class="field"><label>Description</label><textarea id="bugDesc" maxlength="4000" required placeholder="What happened? What did you expect to happen? Steps to reproduce..."></textarea></div><div class="field"><label>Screenshot (optional)</label><input id="bugImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><img id="bugImagePreview" class="image-preview hidden" alt="Screenshot preview"></div><button class="btn primary" style="width:100%">Submit bug report</button></form>`);
+ $("#bugImage").onchange=e=>{const f=e.target.files[0],img=$("#bugImagePreview");if(!f){img.classList.add("hidden");return;}if(f.size>5*1024*1024){toast("Please choose an image smaller than 5 MB.");e.target.value="";return;}img.src=URL.createObjectURL(f);img.classList.remove("hidden");};
+ $("#bugForm").onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{
+  let image_path=null;const image=$("#bugImage").files[0];if(image){const path=`${currentProject.id}/${crypto.randomUUID()}-${image.name.replace(/[^\w.\-]/g,"_")}`;const {error}=await db.storage.from(IMAGE_BUCKET).upload(path,image,{contentType:image.type,upsert:false});if(error)throw error;image_path=path;}
+  const {error}=await db.from("bug_reports").insert({project_id:currentProject.id,reporter_id:currentUser.id,reporter_name:$("#bugName").value.trim(),title:$("#bugTitle").value.trim(),description:$("#bugDesc").value.trim(),image_path});if(error)throw error;
+  closeModal();toast("Bug report submitted. Thanks for testing!");openProject(currentProject.id,false);
+ }catch(err){toast(friendlyError(err));b.disabled=false;}};
+}
+async function updateBugStatus(id,status){const {error}=await db.from("bug_reports").update({status}).eq("id",id);if(error){toast(friendlyError(error));return;}toast("Report status updated.");const {data}=await db.from("bug_reports").select("*").eq("project_id",currentProject.id).order("created_at",{ascending:false});renderTab(data||[],0);}
+init();
+</script>
+</body></html>
